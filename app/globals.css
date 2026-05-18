@@ -1,0 +1,113 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    height: 100%;
+  }
+
+  body {
+    @apply text-ink font-kalam antialiased;
+    background: radial-gradient(
+        circle at 20% 10%,
+        #e8d4b8 0%,
+        #d4b896 35%,
+        #b89373 70%,
+        #8b6b4f 100%
+      );
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* Reduce blue tap-highlight on mobile for the sketchy feel */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .sheet-bg {
+    background-color: #fbf8ee;
+    background-image:
+      linear-gradient(to right, rgba(46, 110, 142, 0.18) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(46, 110, 142, 0.18) 1px, transparent 1px),
+      linear-gradient(to right, rgba(26, 26, 26, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(26, 26, 26, 0.12) 1px, transparent 1px);
+    background-size:
+      20px 20px,
+      20px 20px,
+      100px 100px,
+      100px 100px;
+  }
+
+  .sheet {
+    @apply sheet-bg;
+    box-shadow:
+      4px 4px 0 #00000033,
+      0 12px 30px rgba(0, 0, 0, 0.18);
+    border: 2px solid #1a1a1a;
+    border-radius: 14px 22px 12px 18px;
+  }
+
+  .note {
+    background-color: #fbf8ee;
+    border: 2px solid #1a1a1a;
+    box-shadow: 2px 2px 0 #00000022;
+    border-radius: 8px 11px 7px 10px;
+  }
+
+  .skew-1 {
+    transform: rotate(-0.4deg);
+  }
+  .skew-2 {
+    transform: rotate(0.3deg);
+  }
+  .skew-3 {
+    transform: rotate(-0.6deg);
+  }
+  .skew-4 {
+    transform: rotate(0.5deg);
+  }
+
+  .bust-flash {
+    animation: bust 0.7s ease-in-out 2;
+  }
+}
+
+@keyframes bust {
+  0%,
+  100% {
+    background-color: rgba(192, 57, 43, 0);
+  }
+  25%,
+  75% {
+    background-color: rgba(192, 57, 43, 0.35);
+  }
+  50% {
+    background-color: rgba(192, 57, 43, 0.55);
+  }
+}
+
+/* Underline drawn through the title — thin "ink stroke" feel */
+.title-underline {
+  position: relative;
+  display: inline-block;
+}
+.title-underline::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  bottom: -6px;
+  height: 4px;
+  background: #1a1a1a;
+  border-radius: 50% / 100%;
+  transform: rotate(-0.5deg);
+  opacity: 0.85;
+}

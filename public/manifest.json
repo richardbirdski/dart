@@ -1,0 +1,18 @@
+{
+  "name": "The Dart Side",
+  "short_name": "Dart Side",
+  "description": "Lokaler Dart-Zähler im Skizzen-Look",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf8ee",
+  "theme_color": "#fbf8ee",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
